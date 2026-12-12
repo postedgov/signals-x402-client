@@ -1,0 +1,40 @@
+{
+  "name": "@usesignals/x402-client",
+  "version": "1.0.0",
+  "description": "Standalone Base Mainnet x402 v2 client, MCP server, and Coinbase AgentKit adapter for usesignals.xyz stock-perp intelligence.",
+  "homepage": "https://usesignals.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/postedgov/signals-x402-client.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "signals-x402-mcp": "./src/mcp-server.mjs"
+  },
+  "exports": {
+    ".": "./src/client.mjs",
+    "./mcp": "./src/mcp-server.mjs",
+    "./agentkit": "./examples/coinbase-agentkit-demo.mjs"
+  },
+  "scripts": {
+    "mcp": "node ./src/mcp-server.mjs",
+    "demo": "node ./examples/coinbase-agentkit-demo.mjs"
+  },
+  "keywords": [
+    "x402",
+    "base",
+    "coinbase-agentkit",
+    "mcp",
+    "usdc",
+    "eip-3009",
+    "stock-perps",
+    "signals"
+  ],
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}
