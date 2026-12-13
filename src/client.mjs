@@ -13,6 +13,7 @@ export const PINNED_BASE_SEPOLIA_USDC = '0x036CbD53842c5426634e7929541eC2318f3dC
 export const PINNED_SIGNALS_BASE_PAY_TO = '0xa4719D1114dC5329DBD32673081cE50A8AAa5221';
 
 export const DEFAULT_MAX_HIGH_CONVICTION_UNITS = 250_000n; // $0.25 USDC (6 decimals)
+export const DEFAULT_MAX_CRYPTO_CASCADE_UNITS = 250_000n; // $0.25 USDC (6 decimals)
 export const DEFAULT_MAX_STOCK_SIGNAL_UNITS = 50_000n; // $0.05 USDC (6 decimals)
 
 export const EIP3009_TRANSFER_WITH_AUTHORIZATION_TYPES = Object.freeze({
@@ -174,6 +175,7 @@ export function createSignalsX402Client({
   baseUrl = process.env.SIGNALS_API_URL || DEFAULT_SIGNALS_ORIGIN,
   signer = process.env.SIGNALS_X402_PRIVATE_KEY || null,
   maxHighConvictionUnits = DEFAULT_MAX_HIGH_CONVICTION_UNITS,
+  maxCryptoCascadeUnits = DEFAULT_MAX_CRYPTO_CASCADE_UNITS,
   maxStockSignalUnits = DEFAULT_MAX_STOCK_SIGNAL_UNITS,
   allowTestnet = false,
   expectedPayTo = undefined,
@@ -313,10 +315,17 @@ export function createSignalsX402Client({
     });
   }
 
+  async function getCryptoCascade({ autoPay = true } = {}) {
+    return requestX402Resource('/api/x402/v1/crypto-cascade', {
+      maxAmountUnits: maxCryptoCascadeUnits,
+      autoPay,
+    });
+  }
+
   async function getStockSignal(ticker, { autoPay = true } = {}) {
     const clean = String(ticker ?? '').trim().replace(/^xyz:/i, '').toUpperCase();
     if (!/^[A-Z][A-Z0-9.]{0,14}$/.test(clean)) {
-      throw new Error('Provide a valid stock-perp ticker symbol (e.g. NVDA, TSLA, ASML).');
+      throw new Error('Provide a valid stock or BTC/ETH perp ticker symbol (e.g. NVDA, TSLA, BTC, ETH).');
     }
     return requestX402Resource(`/api/x402/v1/stock-signal?ticker=${encodeURIComponent(clean)}`, {
       maxAmountUnits: maxStockSignalUnits,
@@ -330,6 +339,7 @@ export function createSignalsX402Client({
     discover,
     previewHighConvictionEv,
     getHighConviction,
+    getCryptoCascade,
     getStockSignal,
   });
 }

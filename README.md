@@ -13,6 +13,7 @@ Zero API keys, zero subscriptions, and **0 ETH gas required** on the agent walle
 | `GET /.well-known/x402` | **$0.00** | IETF & Coinbase x402 Bazaar v2 capability manifest |
 | `GET /api/x402/v1/discovery` | **$0.00** | Machine-readable endpoint schemas & EV header directory |
 | `GET /api/x402/v1/high-conviction` | **$0.25** (`250000`) | Returns **$0.00** automatically on Stand-Aside days (0 active setups) |
+| `GET /api/x402/v1/crypto-cascade` | **$0.25** (`250000`) | Returns **$0.00** automatically when 0 BTC / ETH Cascade setups trigger |
 | `GET /api/x402/v1/stock-signal?ticker=NVDA` | **$0.05** (`50000`) | Returns **$0.00** automatically on 10x standard-fee-trap vetoes |
 
 ### Built-In Client Custody Guardrails
@@ -75,6 +76,7 @@ Exposed MCP tools:
 - `signals_discover` (`$0.00`)
 - `signals_preview_ev` (`$0.00`)
 - `signals_get_high_conviction` (`$0.25` Base USDC / `$0.00` stand-aside)
+- `signals_get_crypto_cascade` (`$0.25` Base USDC / `$0.00` stand-aside)
 - `signals_get_stock_signal` (`$0.05` Base USDC / `$0.00` fee-trap veto)
 
 ---

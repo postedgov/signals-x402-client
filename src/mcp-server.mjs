@@ -49,6 +49,15 @@ export const MCP_TOOLS = Object.freeze([
     },
   },
   {
+    name: 'signals_get_crypto_cascade',
+    description: 'Fetch live cross-market structural cascade setups for BTC & ETH perpetuals evaluated 3x daily (00:00 UTC, 09:30 ET, 15:30 ET). Settles $0.25 Base Mainnet USDC via gasless EIP-3009 x402 v2 when active setups exist ($0.00 when standing aside).',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {},
+    },
+  },
+  {
     name: 'signals_get_stock_signal',
     description: 'Check single-ticker stock-perp L2 execution shield, touch/shock range, relative peer tilt, conviction score, and weekend maker telemetry across 91 stock perps. Settles $0.05 Base Mainnet USDC via x402 v2 ($0.00 automatic short-circuit on 10x fee-trap vetoes).',
     inputSchema: {
@@ -111,6 +120,8 @@ export function createSignalsMcpHandler(client = createSignalsX402Client()) {
             includeLeads: Boolean(args.include_leads),
             autoPay: client.hasSigner,
           });
+        } else if (name === 'signals_get_crypto_cascade') {
+          out = await client.getCryptoCascade({ autoPay: client.hasSigner });
         } else if (name === 'signals_get_stock_signal') {
           out = await client.getStockSignal(args.ticker, { autoPay: client.hasSigner });
         } else {
